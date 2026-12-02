@@ -1,0 +1,31 @@
+{
+  "name": "mastermind-video-editing-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable Remotion components and templates for the Mastermind Video Editing Skill",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "qc": "node scripts/qc.mjs",
+    "qc:stills": "node scripts/qc.mjs --stills-only",
+    "render": "remotion render src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/anek-bangla": "5.2.7",
+    "@fontsource/hind-siliguri": "5.2.7",
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/noto-sans-bengali": "5.2.8",
+    "@remotion/bundler": "4.0.542",
+    "@remotion/cli": "4.0.542",
+    "@remotion/renderer": "4.0.542",
+    "@remotion/transitions": "4.0.542",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.542"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

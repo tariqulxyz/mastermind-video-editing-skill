@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mastermind-video-editing-skill/brand-profile",
+  "title": "Motion Brand Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "colors",
+    "typography",
+    "motion"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "bn": {
+          "type": "string"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "description": "Text wordmark is always available; `file` is an optional path inside remotion/public/.",
+      "properties": {
+        "wordmark": {
+          "type": "string"
+        },
+        "monogram": {
+          "type": "string",
+          "maxLength": 3
+        },
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "required": [
+        "background",
+        "surface",
+        "text",
+        "textMuted",
+        "primary",
+        "accent"
+      ],
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "textMuted": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "success": {
+          "type": "string"
+        },
+        "chart": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": [
+        "latin",
+        "bangla"
+      ],
+      "properties": {
+        "latin": {
+          "type": "string",
+          "enum": [
+            "Inter"
+          ]
+        },
+        "bangla": {
+          "type": "string",
+          "enum": [
+            "Hind Siliguri",
+            "Noto Sans Bengali",
+            "Anek Bangla"
+          ]
+        },
+        "headingWeight": {
+          "type": "integer"
+        },
+        "bodyWeight": {
+          "type": "integer"
+        },
+        "banglaHeading": {
+          "type": "string",
+          "enum": [
+            "Anek Bangla",
+            "Hind Siliguri",
+            "Noto Sans Bengali"
+          ],
+          "description": "Optional Bangla headline face; falls back to `bangla`."
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": [
+        "personality"
+      ],
+      "properties": {
+        "personality": {
+          "type": "string",
+          "enum": [
+            "calm",
+            "confident",
+            "energetic"
+          ]
+        },
+        "cornerRadius": {
+          "type": "number"
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "en",
+            "bn",
+            "bilingual"
+          ]
+        }
+      }
+    },
+    "x-source": {
+      "type": "object",
+      "description": "Optional provenance notes (source file, approval status). Not read by Remotion."
+    }
+  }
+}

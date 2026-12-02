@@ -1,0 +1,21 @@
+{
+  "$comment": "Grade presets for scripts/reel/reel.py. 'chain' is baked once into a Hald CLUT (cached) and applied with haldclut in packed rgb24 (verified SSIM 0.989 vs the live chain, ~2x faster). 'denoise' runs before the crop at source resolution; 'sharpen' runs after scaling (Smart/Premium only). Never use colorbalance with pl=1: it overflows bright skin into blue blotches (tested 2026-11-26).",
+  "warm-natural": {
+    "use": "Family, people and skin-tone footage under indoor light. Brighter faces, warm natural skin, mild vibrance.",
+    "denoise": "hqdn3d=1.5:1.2:3:3",
+    "chain": "eq=contrast=1.04:brightness=0.012:gamma=1.06,colorbalance=rs=0.015:bs=-0.015:rm=0.02:gm=-0.01:bm=-0.018:bh=0.008,vibrance=intensity=0.08,curves=master='0/0.025 0.2/0.212 0.5/0.525 0.8/0.815 1/0.98',colortemperature=temperature=5800:mix=0.35:pl=1",
+    "sharpen": "cas=0.4"
+  },
+  "neutral-clean": {
+    "use": "Product, screen, document or mixed-light footage where colour accuracy matters more than mood.",
+    "denoise": "hqdn3d=1.2:1.0:2.5:2.5",
+    "chain": "eq=contrast=1.03:brightness=0.005:gamma=1.02,vibrance=intensity=0.05",
+    "sharpen": "cas=0.3"
+  },
+  "cinematic-soft": {
+    "use": "Moody brand or travel footage: gentle contrast curve, slightly lifted blacks, cool shadows and warm highlights. Keep skin natural.",
+    "denoise": "hqdn3d=1.5:1.2:3:3",
+    "chain": "curves=master='0/0.04 0.25/0.22 0.5/0.5 0.75/0.79 1/0.97',colorbalance=rs=-0.01:bs=0.02:rh=0.02:bh=-0.015,vibrance=intensity=0.05",
+    "sharpen": "cas=0.35"
+  }
+}

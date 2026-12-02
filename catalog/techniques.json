@@ -1,0 +1,158 @@
+{
+  "$comment": "Motion technique catalog. status: available = implemented in remotion/src; partial = can be assembled from existing components; planned = not built yet (research + build an original component when first needed). Keep ids stable; select-motion.mjs reads this file.",
+  "version": "0.1.0",
+  "components": {
+    "Background": { "file": "remotion/src/components/Background.tsx", "does": "Brand base colour, drifting light orbs, faint moving grid" },
+    "KineticText": { "file": "remotion/src/components/KineticText.tsx", "does": "Word-by-word reveal: rise | mask | pop | blur; highlight words; Bangla-safe word splitting" },
+    "LogoReveal": { "file": "remotion/src/components/LogoReveal.tsx", "does": "Monogram tile spring + light sweep + wordmark wipe + tagline; uses logo file when provided" },
+    "CTAButton": { "file": "remotion/src/components/CTAButton.tsx", "does": "Spring-in button with breathing pulse and repeating shine, optional sub-label" },
+    "BrowserFrame": { "file": "remotion/src/components/DeviceFrames.tsx", "does": "Generic browser window with URL bar" },
+    "PhoneFrame": { "file": "remotion/src/components/DeviceFrames.tsx", "does": "Generic phone with notch" },
+    "MockPage": { "file": "remotion/src/components/MockPage.tsx", "does": "Generic brand-coloured landing page for showcases without screenshots" },
+    "Callout": { "file": "remotion/src/components/Callout.tsx", "does": "Pulsing hotspot + leader line + label pill" },
+    "StatCounter": { "file": "remotion/src/components/DataViz.tsx", "does": "Count-up number with prefix/suffix, decimals, Bangla digits" },
+    "BarChart": { "file": "remotion/src/components/DataViz.tsx", "does": "Horizontal bars from zero, staggered growth, value labels" },
+    "LowerThird": { "file": "remotion/src/components/LowerThird.tsx", "does": "Name/title/source bar with wipe in and out" },
+    "Transitions": { "file": "@remotion/transitions", "does": "fade, slide, wipe via TransitionSeries (used in KineticPromo, DataStory)" }
+  },
+  "templates": {
+    "KineticPromo": { "file": "remotion/src/templates/KineticPromo.tsx", "duration_s": 10, "formats": ["16x9", "9x16", "1x1"], "beats": ["kinetic hook", "benefit checklist", "logo + CTA"] },
+    "WebsiteShowcase": { "file": "remotion/src/templates/WebsiteShowcase.tsx", "duration_s": 12, "formats": ["16x9", "9x16", "1x1"], "beats": ["headline", "3D device entrance", "scroll", "callouts", "logo end card"] },
+    "DataStory": { "file": "remotion/src/templates/DataStory.tsx", "duration_s": 11, "formats": ["16x9", "9x16", "1x1"], "beats": ["title + stat counters", "wipe", "bar chart + source lower third"] }
+  },
+  "categories": [
+    {
+      "id": "kinetic-typography",
+      "name": "Kinetic typography",
+      "techniques": ["word mask reveal", "staggered rise", "pop-in emphasis", "blur-to-focus", "keyword highlight colour", "slow push-in on hero line"],
+      "components": ["KineticText", "Background"],
+      "templates": ["KineticPromo"],
+      "status": "available",
+      "prompt_motion_category": "Kinetic type"
+    },
+    {
+      "id": "logo-animation",
+      "name": "Logo animation",
+      "techniques": ["monogram spring", "light sweep", "wordmark wipe", "tagline fade-up"],
+      "components": ["LogoReveal"],
+      "templates": ["KineticPromo", "WebsiteShowcase"],
+      "status": "available",
+      "gaps": ["SVG path draw-on for real vector logos", "particle assemble"],
+      "prompt_motion_category": "Shapes"
+    },
+    {
+      "id": "3d-product",
+      "name": "3D product presentation",
+      "techniques": ["turntable", "exploded view", "orbit camera", "material/lighting reveal"],
+      "components": [],
+      "templates": [],
+      "status": "planned",
+      "notes": "Needs @remotion/three (react-three-fiber) or rendered product footage. Audit and get approval before adding the dependency. For flat products, a CSS 3D tilt (as in WebsiteShowcase) is a lighter option.",
+      "prompt_motion_category": "Product UI"
+    },
+    {
+      "id": "saas-launch",
+      "name": "SaaS product launch",
+      "techniques": ["UI build-up from components", "feature callouts", "cursor walkthrough", "metric reveal", "logo + CTA end card"],
+      "components": ["BrowserFrame", "MockPage", "Callout", "StatCounter", "LogoReveal", "CTAButton"],
+      "templates": ["WebsiteShowcase", "DataStory"],
+      "status": "partial",
+      "gaps": ["animated cursor with clicks", "UI component assemble sequence"],
+      "prompt_motion_category": "Product UI"
+    },
+    {
+      "id": "website-app-showcase",
+      "name": "Website and app showcases",
+      "techniques": ["3D device entrance", "smooth eased scroll", "hotspot callouts", "phone/laptop frames", "end card with URL"],
+      "components": ["BrowserFrame", "PhoneFrame", "MockPage", "Callout", "LogoReveal"],
+      "templates": ["WebsiteShowcase"],
+      "status": "available",
+      "notes": "Use a real full-page screenshot via the `screenshot` prop when the user may show the site; otherwise the generic MockPage.",
+      "prompt_motion_category": "Phone"
+    },
+    {
+      "id": "screen-recording",
+      "name": "Screen recording enhancement",
+      "techniques": ["auto zoom to action", "cursor highlight", "click ripples", "blur sensitive areas", "chapter labels"],
+      "components": ["BrowserFrame", "Callout", "LowerThird"],
+      "templates": [],
+      "status": "partial",
+      "gaps": ["OffthreadVideo wrapper with zoom keyframes", "click ripple component"],
+      "notes": "Wrap the recording in <OffthreadVideo> inside BrowserFrame; drive zoom from a timeline of {time, x, y, scale}."
+    },
+    {
+      "id": "educational",
+      "name": "Educational animation",
+      "techniques": ["step-by-step build", "concept diagram", "recap checklist", "highlight + label", "calm pacing"],
+      "components": ["KineticText", "Callout", "LowerThird", "BarChart"],
+      "templates": ["DataStory", "KineticPromo"],
+      "status": "partial",
+      "gaps": ["diagram/flow component with arrows"],
+      "prompt_motion_category": "Diagrams"
+    },
+    {
+      "id": "code-animation",
+      "name": "Code animation",
+      "techniques": ["typewriter code", "line highlight", "diff morph", "terminal output"],
+      "components": [],
+      "templates": [],
+      "status": "planned",
+      "notes": "Build an original CodeBlock with a tiny built-in tokenizer first; only add a highlighter library (e.g. shiki) after a license and security check.",
+      "prompt_motion_category": "Code"
+    },
+    {
+      "id": "infographics",
+      "name": "Animated infographics",
+      "techniques": ["count-up stats", "bar growth from zero", "sequential reveal", "source lower third"],
+      "components": ["StatCounter", "BarChart", "LowerThird"],
+      "templates": ["DataStory"],
+      "status": "available",
+      "gaps": ["line chart", "donut/progress ring", "map"],
+      "prompt_motion_category": "Charts"
+    },
+    {
+      "id": "premium-transitions",
+      "name": "Premium transitions",
+      "techniques": ["spring slide", "crossfade", "directional wipe", "match cut on shape", "light sweep"],
+      "components": ["Transitions"],
+      "templates": ["KineticPromo", "DataStory"],
+      "status": "partial",
+      "gaps": ["shape mask/iris transition", "zoom-through transition"]
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising videos",
+      "techniques": ["3-second hook", "problem → solution", "benefit stack", "offer + CTA", "logo lock-up"],
+      "components": ["KineticText", "CTAButton", "LogoReveal", "Background"],
+      "templates": ["KineticPromo"],
+      "status": "available",
+      "notes": "Never invent prices, claims or testimonials; take them from the brief."
+    },
+    {
+      "id": "course-promotion",
+      "name": "Course promotion",
+      "techniques": ["outcome hook", "curriculum checklist", "instructor lower third", "batch/seat CTA", "Bangla-first copy"],
+      "components": ["KineticText", "LowerThird", "CTAButton", "LogoReveal"],
+      "templates": ["KineticPromo"],
+      "status": "available"
+    },
+    {
+      "id": "cta",
+      "name": "Call-to-action animations",
+      "techniques": ["spring-in button", "breathing pulse", "shine sweep", "URL/phone sub-label"],
+      "components": ["CTAButton"],
+      "templates": ["KineticPromo"],
+      "status": "available"
+    },
+    {
+      "id": "documentary",
+      "name": "Documentary motion graphics",
+      "techniques": ["lower thirds", "source citations", "data beats", "slow drift on stills (Ken Burns)", "date/location stamps"],
+      "components": ["LowerThird", "StatCounter", "BarChart"],
+      "templates": ["DataStory"],
+      "status": "partial",
+      "gaps": ["Ken Burns photo component", "map/location stamp"],
+      "prompt_motion_category": "Photos"
+    }
+  ]
+}

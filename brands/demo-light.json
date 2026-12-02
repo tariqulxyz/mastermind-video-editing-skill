@@ -1,0 +1,19 @@
+{
+  "id": "demo-light",
+  "name": "Demo Light",
+  "tagline": { "en": "A calm light theme for testing", "bn": "পরীক্ষার জন্য একটি শান্ত থিম" },
+  "logo": { "wordmark": "Demo", "monogram": "D", "file": null },
+  "colors": {
+    "background": "#F7F5F0",
+    "surface": "#FFFFFF",
+    "text": "#16181D",
+    "textMuted": "#5D6270",
+    "primary": "#1F6F5C",
+    "accent": "#E4572E",
+    "success": "#2E9E5B",
+    "chart": ["#1F6F5C", "#E4572E", "#3C6FD1", "#C9A227", "#8E5BB5"]
+  },
+  "typography": { "latin": "Inter", "bangla": "Noto Sans Bengali", "headingWeight": 700, "bodyWeight": 400 },
+  "motion": { "personality": "calm", "cornerRadius": 10 },
+  "voice": { "defaultLanguage": "en" }
+}

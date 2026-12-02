@@ -1,0 +1,89 @@
+# Mastermind Video Editing Skill
+
+**Free video-editing skill for Claude Code.** Tell it what video you want, in Bangla or English. It chooses
+the editing approach, cuts your footage with FFmpeg, edits talking-head videos, plans and mixes the sound, builds
+animated graphics with Remotion, and checks the result before showing it to you. You don't pick templates or paste prompts.
+
+[![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-red?logo=youtube&logoColor=white)](https://www.youtube.com/@BuildWithTariq)
+[![Follow on Facebook](https://img.shields.io/badge/Facebook-Follow-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/mastermindcreativenetwork/)
+
+**Found this useful?** Subscribe to [Build With Tariq on YouTube](https://www.youtube.com/@BuildWithTariq) and
+follow [Mastermind Creative Network on Facebook](https://www.facebook.com/mastermindcreativenetwork/) for more free resources.
+Star this repo so you can find it again.
+
+![Sample frames from the KineticPromo template (9:16)](docs/preview/kinetic-promo-9x16.jpg)
+
+*Frames from the built-in `KineticPromo` template, rendered with the demo brand.*
+
+## What it can do
+
+| You say | What happens |
+|---|---|
+| "Cut my trip clips into a 20-second reel synced to this song" | FFmpeg pipeline: edit list, 540p preview, HD render, beat-synced cuts, automatic QC |
+| "Edit my talking-head video and add animated text and callouts" | Timing from a transcript, jump cuts found and hidden, a scene plan for your approval, then graphics built from the components |
+| "Add sound effects, music and clean up my voice" | Cue sheet synced to the frames, free licensed assets with a license log, voice cleanup, ducking, loudness check |
+| "Make a 9:16 Bangla promo for my course" | `KineticPromo` template: kinetic hook, benefit checklist, logo and CTA |
+| "Show my website in a video" | `WebsiteShowcase` template: device frame, smooth scroll, callouts, logo end card |
+| "Turn these numbers into a short video" | `DataStory` template: count-up stats, bar chart, source line |
+
+Every template renders in 16:9, 9:16 and 1:1 with a layout made for each shape (not a crop). The template text is placeholder text: replace it with your own.
+
+## Quick start
+
+You need [Claude Code](https://claude.com/claude-code), [Git](https://git-scm.com/), [Node.js](https://nodejs.org/),
+[Python 3](https://www.python.org/) and [FFmpeg](https://ffmpeg.org/) on your PATH.
+
+```bash
+git clone https://github.com/tariqulxyz/mastermind-video-editing-skill.git
+cd mastermind-video-editing-skill
+node scripts/install-skill.mjs          # installs the skill into ~/.claude/skills
+cd remotion && npm ci                   # only needed for animated graphics
+```
+
+Then open Claude Code in any folder and ask for a video:
+
+> Make a 9:16 Bangla promo for my course. Ask me for the hook, the benefits and the offer.
+
+Checked on Windows with Node.js 26, Python 3.15 and FFmpeg 9.0: the reel pipeline's unit tests, the TypeScript
+check and the still-frame QC all pass. Full video renders depend on your machine and footage.
+
+## What's inside
+
+| Path | Contents |
+|---|---|
+| `skills/mastermind-video-editing/SKILL.md` | The skill: how Claude picks the mode, plans, builds and checks a video |
+| `scripts/reel/` | FFmpeg-first footage pipeline: Quick, Smart and Premium modes, caching, previews, beat sync, optional captions, QC |
+| `scripts/talking-head/` | `detect_cuts.py`: finds every jump cut in a video (time and frame) so you can hide each one |
+| `remotion/` | Remotion 4 project: layout, brand, font and motion helpers, components, three templates, visual QC |
+| `catalog/` | Motion techniques (what exists, what is planned) and outside references with their licenses |
+| `brands/` | Brand profile schema and a `demo-light` example. Copy it to add your own brand |
+| `docs/` | `sound.md` (cue sheet, free assets, voice cleanup, ducking, loudness), `talking-head.md`, workflow, Bangla typography, research rules, licensing and security notes |
+
+## Use your own brand
+
+Copy `brands/demo-light.json`, change the colours, fonts and logo, then register it in
+`remotion/src/lib/brand.ts`. Pass its `id` as `brandId` when you render.
+
+## Bangla (বাংলা)
+
+এই স্কিল দিয়ে আপনি বাংলা বা ইংরেজিতে ভিডিও বানানোর নির্দেশ দিতে পারেন। বাংলা লেখা শব্দ ধরে অ্যানিমেট হয়,
+তাই যুক্তাক্ষর ভাঙে না। ফন্ট (Anek Bangla, Hind Siliguri, Noto Sans Bengali) সঙ্গেই আছে।
+
+শুরু করতে ওপরের **Quick start**-এর কমান্ডগুলো চালান, তারপর Claude Code-এ লিখুন আপনি কেমন ভিডিও চান।
+আরও ফ্রি রিসোর্স ও টিউটোরিয়ালের জন্য [YouTube](https://www.youtube.com/@BuildWithTariq) সাবস্ক্রাইব করুন এবং
+[Facebook পেজ](https://www.facebook.com/mastermindcreativenetwork/) ফলো করুন।
+
+## Licenses and limits
+
+- The files in this repository are MIT licensed (see `LICENSE`).
+- **Remotion** is not MIT. It is free for individuals and teams of up to 3 people; larger companies need a
+  Company License. Check the current terms at <https://www.remotion.dev/docs/license> before commercial use.
+- Fonts are SIL Open Font License 1.1.
+- The sample data and demo copy in the templates are placeholders. Replace them before publishing.
+- Songs, sound effects, stock clips and logos you add are your responsibility: check their licenses.
+- Whisper captions are optional and need a model file you download yourself. It is not bundled.
+- Provided as is, with no warranty and no guaranteed support.
+
+## Need a custom video or brand kit?
+
+Message [Mastermind Creative Network on Facebook](https://www.facebook.com/mastermindcreativenetwork/).
