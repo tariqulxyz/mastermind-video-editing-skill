@@ -7,13 +7,19 @@ animated graphics with Remotion, and checks the result before showing it to you.
 [![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-red?logo=youtube&logoColor=white)](https://www.youtube.com/@BuildWithTariq)
 [![Follow on Facebook](https://img.shields.io/badge/Facebook-Follow-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/mastermindcreativenetwork/)
 
+**ভালো লাগলে** [Build With Tariq YouTube চ্যানেল](https://www.youtube.com/@BuildWithTariq) সাবস্ক্রাইব করুন এবং
+[Mastermind Creative Network Facebook পেজ](https://www.facebook.com/mastermindcreativenetwork/) ফলো করুন।
+আরও ফ্রি রিসোর্স ও টিউটোরিয়াল সেখানেই পাবেন। রিপোজিটরিতে ⭐ Star দিয়ে রাখুন, যাতে পরে সহজে খুঁজে পান।
+
 **Found this useful?** Subscribe to [Build With Tariq on YouTube](https://www.youtube.com/@BuildWithTariq) and
 follow [Mastermind Creative Network on Facebook](https://www.facebook.com/mastermindcreativenetwork/) for more free resources.
 Star this repo so you can find it again.
 
-![Sample frames from the KineticPromo template (9:16)](docs/preview/kinetic-promo-9x16.jpg)
+![Sample frames from the KineticPromo template with Bangla text (9:16)](docs/preview/kinetic-promo-9x16.jpg)
 
-*Frames from the built-in `KineticPromo` template, rendered with the demo brand.*
+![Sample frames from the KineticPromo template with English text (9:16)](docs/preview/kinetic-promo-9x16-en.jpg)
+
+*Frames from the built-in `KineticPromo` template, rendered with the demo brand: Bangla text (top) and English text (bottom).*
 
 ## What it can do
 
@@ -64,14 +70,23 @@ check and the still-frame QC all pass. Full video renders depend on your machine
 Copy `brands/demo-light.json`, change the colours, fonts and logo, then register it in
 `remotion/src/lib/brand.ts`. Pass its `id` as `brandId` when you render.
 
-## Bangla (বাংলা)
+## বাংলায় (Bangla)
 
-এই স্কিল দিয়ে আপনি বাংলা বা ইংরেজিতে ভিডিও বানানোর নির্দেশ দিতে পারেন। বাংলা লেখা শব্দ ধরে অ্যানিমেট হয়,
-তাই যুক্তাক্ষর ভাঙে না। ফন্ট (Anek Bangla, Hind Siliguri, Noto Sans Bengali) সঙ্গেই আছে।
+এই স্কিল দিয়ে আপনি বাংলা বা ইংরেজিতে ভিডিও বানানোর নির্দেশ দিতে পারেন।
 
-শুরু করতে ওপরের **Quick start**-এর কমান্ডগুলো চালান, তারপর Claude Code-এ লিখুন আপনি কেমন ভিডিও চান।
-আরও ফ্রি রিসোর্স ও টিউটোরিয়ালের জন্য [YouTube](https://www.youtube.com/@BuildWithTariq) সাবস্ক্রাইব করুন এবং
-[Facebook পেজ](https://www.facebook.com/mastermindcreativenetwork/) ফলো করুন।
+- বাংলা লেখা শব্দ ধরে অ্যানিমেট হয়, তাই যুক্তাক্ষর ভাঙে না।
+- ফন্ট (Anek Bangla, Hind Siliguri, Noto Sans Bengali) সঙ্গেই আছে, রেন্ডারের সময় ইন্টারনেট লাগে না।
+- দরকার হলে বাংলা সংখ্যা (০-৯) ব্যবহার করা যায়।
+- ক্যাপশন ঐচ্ছিক: Whisper দিয়ে বাংলা ট্রান্সক্রিপ্ট হয়, তবে প্রকাশের আগে নিজে মিলিয়ে নিন।
+
+**কীভাবে শুরু করবেন**
+
+1. Claude Code, Git, Node.js, Python ও FFmpeg ইনস্টল করুন।
+2. ওপরের **Quick start**-এর কমান্ডগুলো চালান।
+3. Claude Code খুলে লিখুন, যেমন: *"আমার কোর্সের জন্য ৯:১৬ বাংলা প্রোমো বানাও। হুক, সুবিধা আর অফার আমাকে জিজ্ঞেস করো।"*
+
+আরও ফ্রি রিসোর্স ও টিউটোরিয়ালের জন্য [YouTube চ্যানেল](https://www.youtube.com/@BuildWithTariq) সাবস্ক্রাইব করুন
+এবং [Facebook পেজ](https://www.facebook.com/mastermindcreativenetwork/) ফলো করুন।
 
 ## Licenses and limits
 
@@ -84,6 +99,8 @@ Copy `brands/demo-light.json`, change the colours, fonts and logo, then register
 - Whisper captions are optional and need a model file you download yourself. It is not bundled.
 - Provided as is, with no warranty and no guaranteed support.
 
-## Need a custom video or brand kit?
+## কাস্টম ভিডিও বা ব্র্যান্ড কিট লাগবে? (Need a custom video or brand kit?)
+
+[Mastermind Creative Network Facebook পেজে](https://www.facebook.com/mastermindcreativenetwork/) মেসেজ করুন।
 
 Message [Mastermind Creative Network on Facebook](https://www.facebook.com/mastermindcreativenetwork/).
