@@ -4,6 +4,18 @@
 the editing approach, cuts your footage with FFmpeg, edits talking-head videos, plans and mixes the sound, builds
 animated graphics with Remotion, and checks the result before showing it to you. You don't pick templates or paste prompts.
 
+> **Licence note / লাইসেন্স নোট:** The code in this repo is MIT. The animation engine **Remotion** is *not* MIT: it is free for individuals and teams of up to 3 people. Larger companies need a Remotion Company License. Check <https://www.remotion.dev/docs/license> before using it commercially.
+>
+> এই রিপোজিটরির কোড MIT লাইসেন্সে। তবে ভিডিও অ্যানিমেশনের জন্য ব্যবহৃত **Remotion** MIT নয়: ব্যক্তি ও ৩ জন পর্যন্ত দলের জন্য ফ্রি, বড় কোম্পানির জন্য Company License লাগে। বাণিজ্যিক কাজের আগে শর্ত দেখে নিন।
+
+## Who is this for / কার জন্য
+
+- Claude Code ব্যবহার করেন এমন creator, editor বা marketer
+- যাঁরা নিজের footage, talking-head video, reel বা course promo বানাতে চান
+- যাঁরা বাংলা বা ইংরেজিতে ভিডিও বানাতে চান
+
+**লাগবে:** Claude Code, Git, Node.js, Python 3 এবং FFmpeg। Windows-এ এগুলো installed ও PATH-এ থাকতে হবে। না পারলে Facebook পেজে মেসেজ করুন।
+
 [![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-red?logo=youtube&logoColor=white)](https://www.youtube.com/@BuildWithTariq)
 [![Follow on Facebook](https://img.shields.io/badge/Facebook-Follow-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/mastermindcreativenetwork/)
 
